@@ -30,8 +30,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install CoffeeScript
-        run: sudo npm install -g coffeescript@1.12.7
+      - name: Install SASS
+        run: sudo npm install -g sass
 
       - name: Install golang
         uses: actions/setup-go@v6
