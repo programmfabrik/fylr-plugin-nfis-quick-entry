@@ -18,8 +18,6 @@ webfrontend:
       - webfrontend/js/NfisQuickEntryActionForm.js
   scss:
     - webfrontend/NfisQuickEntry.scss
-  install:
-    - webfrontend/NfisQuickEntry.html
 
 zip_aliases:
 - nfisQuickEntry.zip

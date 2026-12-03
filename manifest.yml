@@ -12,7 +12,6 @@ plugin:
   webfrontend:
     url: NfisQuickEntry.js
     css: NfisQuickEntry.css
-    html: NfisQuickEntry.html
 
 base_url_prefix: "webfrontend"
 
