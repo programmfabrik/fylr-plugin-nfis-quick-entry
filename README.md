@@ -20,7 +20,7 @@ Github has an overview page to get a list of [all release](https://github.com/pr
 ## configuration
 
 * baseconfig
-  * item_tags (comma-separated list of tag ids that are assigned to new item-objects)
+  * item_tags (list of tag ids that are assigned to new item-objects)
 
 
 ## sources
