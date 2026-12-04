@@ -679,7 +679,7 @@ class NfisQuickEntry extends RootMenuApp {
             for (let i = 0; i < responseJson.objects.length; i++) {
                 const object = responseJson.objects[i];
                 const text = object._standard?.[1]?.text?.["de-DE"]
-                const value = object._global_object_id
+                const value = { _global_object_id: object._global_object_id, object_type_id: object[objectType]._id }
                 if (!text || !value) {
                     console.warn(`[NfisQuickEntry] getOptionsFromInternalList(${objectType}): skipping object with unexpected shape`, object);
                     continue;
@@ -1162,9 +1162,9 @@ class NfisQuickEntry extends RootMenuApp {
             const finder = {
                 "_objecttype": "personen_massnahmen",
                 "_mask": "personen_massnahmen__all_fields",
-                "_global_object_id": formData.finder,
+                "_global_object_id": formData.finder._global_object_id,
                 "personen_massnahmen": {
-                    "_id": Number.parseInt(formData.finder.split('@')[0])
+                    "_id": formData.finder.object_type_id
                 }
             }
             const rolleFinder = await this.getDanteJSKOS("http://uri.gbv.de/terminology/nld_function/179f158c-4fa1-49c6-ba23-0b7b117f9639")
@@ -1179,9 +1179,9 @@ class NfisQuickEntry extends RootMenuApp {
             const fundmelder = {
                 "_objecttype": "personen_massnahmen",
                 "_mask": "personen_massnahmen__all_fields",
-                "_global_object_id": formData.fundmelder,
+                "_global_object_id": formData.fundmelder._global_object_id,
                 "personen_massnahmen": {
-                    "_id": Number.parseInt(formData.fundmelder.split('@')[0])
+                    "_id": formData.fundmelder.object_type_id
                 }
             }
             const rolleFundmelder = await this.getDanteJSKOS("http://uri.gbv.de/terminology/nld_function/baf841f8-2c05-4f7c-b8d8-f22f5f583f62")
